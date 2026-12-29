@@ -142,3 +142,77 @@ header{position:relative;z-index:2}
  .artwork.spot{width:80%}
 }
 @media(max-width:365px){.topic,.topic-note p:not([hidden]){column-gap:9px}.topic .topic-art,.topic-note .topic-art{width:94%}}
+
+/* 연재와 첫 화면 */
+.wrap.front,header .wrap,footer .wrap{width:min(1080px,89%)}
+.shelf{--line:#cdd7d1}
+.shelf[hidden]{display:none}
+.shelf img{display:block;max-width:100%;min-width:0;mix-blend-mode:multiply}
+.shelf strong,.shelf h1,.shelf h2{font:700 1.625rem/1.43 var(--serif);letter-spacing:-.04em}
+.shelf .cover{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:3%;padding:45px 0 42px;border-bottom:1px solid var(--line)}
+.cover>img{width:100%;max-height:344px;object-fit:contain}
+.shelf .cover h1{font-size:clamp(2rem,4.5vw,3.75rem)}
+.shelf small,.k,.heading a{color:var(--dim);font:500 .875rem/1.6 var(--sans)}
+.shelf .k,.shelf .jump{color:var(--red);font-weight:650}
+.shelf .k{margin-bottom:13px}
+.shelf .k:before{content:'';display:inline-block;vertical-align:middle;width:22px;height:2px;background:currentColor;margin-right:10px}
+.shelf .cover p{font-size:1.125rem;line-height:1.8;margin:11px 0 19px}
+.shelf .actions,.shelf .heading{display:flex;align-items:center;flex-wrap:wrap}
+.shelf .actions{font-size:.9375rem;font-weight:600;gap:19px}
+.shelf .actions a{border-bottom:1px solid var(--red);padding-bottom:2px}
+.shelf .cols{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin:30px 0 40px}
+.shelf .heading{justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid #456460}
+.shelf .heading a:hover{color:var(--red)}
+.story,.bundle,.bio{display:flex;align-items:center;gap:20px;padding:15px 0;min-height:84px;border-bottom:1px solid var(--line)}
+.story strong,.bundle strong{display:block;font-size:1.25rem;margin-top:3px}
+.story img{width:25%;max-height:80px;object-fit:contain;margin-left:auto}
+.shelf .bundle{padding:19px 0;justify-content:space-between;gap:13px}
+.bundle img{width:33%}
+.bundle strong{font-size:1.375rem}
+.bundle .k{margin:0 0 5px}
+.bio{font-size:.94rem;border-top:1px solid var(--line);border-bottom:0;padding:18px 0}
+.bio img{width:30%;max-width:230px}
+.bio strong{font-size:1.19rem}
+.volumes{max-width:850px;margin:40px auto 72px}
+.volumes h1{font-size:2.25rem;margin-bottom:6px}
+.volumes p{color:var(--dim);margin:8px 0 12px}
+.volumes .actions{margin:24px 0}
+.volumes .heading{margin-top:30px}
+.volumes .heading h2{font-size:1.375rem}
+.volumes .story img{max-width:180px}
+.series-nav{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:.96rem}
+.series-nav a[rel=prev]{margin-right:auto}
+.series-nav a[rel=next]{margin-left:auto}
+.series-nav a{margin:0}
+@media(max-width:760px){
+ .wrap.front,header .wrap,footer .wrap,.wrap.volumes{width:90%}
+ .js header .navlinks,header .navlinks{justify-content:flex-start;gap:clamp(13px,5.1vw,24px);border-top:0}
+ .shelf .cover{grid-template-columns:1fr;gap:19px;padding:26px 0}
+ .cover>img{max-height:145px}
+ .shelf .cover p{font-size:1rem;margin:10px 0 15px}
+ .shelf .cols{display:block;margin:20px 0}
+ .cols>section+section{margin-top:28px}
+ .story{gap:11px;padding:12px 0}
+ .story strong,.bundle strong{font-size:1.07rem}
+ .shelf .heading h2{font-size:1.32rem}
+ .shelf .k,.shelf small{font-size:.82rem}
+ .shelf .actions{font-size:.875rem;gap:15px}
+ .volumes{margin:24px auto 56px}
+ .volumes h1{font-size:1.75rem}
+ .series-nav{font-size:.85rem}
+}
+.shelf .cover{border-radius:0;overflow:visible}
+.shelf .cover>img{aspect-ratio:auto}
+.shelf .story strong,.shelf .bundle strong,.collection .row strong{text-wrap:balance}
+.shelf.legal-feature{background:none}
+.collection .row,.collection .row:has(.mini-art){grid-template-columns:7rem minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:15px 0}
+.collection .row img{display:none}
+.collection .row:after{content:'↗';color:var(--dim)}
+.collection .row strong{font-size:1.12rem}
+.collection .row .meta{padding:0}
+.collection:has(#sets:not([hidden])) .rows{border:0}
+@media(max-width:760px){
+ .collection .row,.collection .row:has(.mini-art){grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+ .collection .row strong,.collection .row:has(.mini-art) strong{grid-column:1;grid-row:2;font-size:1.05rem}
+ .collection .row:after{grid-row:2;grid-column:2}
+}
