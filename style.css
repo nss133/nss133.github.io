@@ -216,3 +216,33 @@ header{position:relative;z-index:2}
  .collection .row strong,.collection .row:has(.mini-art) strong{grid-column:1;grid-row:2;font-size:1.05rem}
  .collection .row:after{grid-row:2;grid-column:2}
 }
+
+/* Notes and diary excerpts in articles */
+.prose blockquote,.prose .quoted-lines{
+  position:relative;
+  margin:1.55em 0;
+  padding:.9em 1.2em .95em;
+  border-left:3px solid var(--red);
+  background:#eef1eb;
+  color:var(--ink);
+  text-align:left;
+  font:700 1.03em/1.82 var(--serif);
+  letter-spacing:-.025em;
+  overflow-wrap:anywhere;
+}
+.prose blockquote{padding-left:2.65em}
+.prose blockquote::before{
+  content:"“" / "";
+  position:absolute;
+  left:.27em;
+  top:.25em;
+  color:var(--red);
+  font:700 2.75em/1 Georgia,serif;
+}
+.prose :is(blockquote,.quoted-lines) p{margin:0;text-align:left}
+.prose :is(blockquote,.quoted-lines) p+p{margin-top:.68em}
+@media(max-width:600px){
+  .prose blockquote,.prose .quoted-lines{margin:1.35em 0;padding:.8em .85em;font-size:1em;line-height:1.78}
+  .prose blockquote{padding-left:2.1em}
+  .prose blockquote::before{font-size:2.25em;left:.23em;top:.31em}
+}
